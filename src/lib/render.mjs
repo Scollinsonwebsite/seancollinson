@@ -107,7 +107,7 @@ export const nav = [
   { path: '/mediation/', label: 'Mediation' },
   { path: '/consultation/', label: 'Consultation' },
   { path: '/videos/', label: 'Videos' },
-  { path: '/masterclass/', label: 'Masterclass' },
+  { path: '/masterclass/', label: 'Masterclass', headerLabel: 'Books' },
   { path: '/blog/', label: 'Blog' },
   { path: '/blog/ab-1875-skip-six-month-divorce-waiting-period/', label: 'AB 1875', headerOnly: true },
   { path: '/contact/', label: 'Contact' },
@@ -163,7 +163,7 @@ function header(path) {
   const items = nav
     .map(
       (n) =>
-        `<li><a href="${n.path}"${n.path === path ? ' aria-current="page"' : ''}>${n.label}</a></li>`
+        `<li><a href="${n.path}"${n.path === path ? ' aria-current="page"' : ''}>${n.headerLabel || n.label}</a></li>`
     )
     .join('');
   const sub = [...services, ...guides, { path: '/mediation-cost/', label: 'Mediation cost' }, { path: '/think-like-a-hostage-negotiator/', label: 'Think Like a Hostage Negotiator' }, { path: '/narcissist-or-negotiator-quiz/', label: 'Narcissist or Negotiator Quiz' }];
