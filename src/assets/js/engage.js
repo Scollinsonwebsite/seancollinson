@@ -1,4 +1,6 @@
-// Engagement pop-up: once per browser session, after 30 seconds on a page.
+// Engagement pop-up: once per browser session, only after the visitor has been
+// idle for more than 30 seconds (no mouse movement, scrolling, clicking, typing
+// or touch). Never on page load.
 // Not loaded on /contact/ or /think-like-a-hostage-negotiator/ (see layout()).
 // A small non-blocking white card in the lower corner; no form, no email field.
 (function () {
@@ -67,12 +69,27 @@
     return Boolean(menu && !menu.hidden);
   }
 
+  var IDLE_MS = 30000;
+  var EVENTS = ['mousemove', 'mousedown', 'click', 'scroll', 'wheel', 'keydown', 'touchstart', 'touchmove', 'pointerdown'];
+  var timer = null;
+
+  function stop() {
+    clearTimeout(timer);
+    EVENTS.forEach(function (ev) { window.removeEventListener(ev, arm, true); });
+  }
+  function arm() {
+    clearTimeout(timer);
+    timer = setTimeout(show, IDLE_MS + 1);
+  }
+
   function show() {
-    if (store.get()) return;
-    if (busy()) { setTimeout(show, 5000); return; }
+    if (store.get()) { stop(); return; }
+    if (busy()) { arm(); return; } // wait for another full idle period
+    stop();
     store.set(); // once per session, even if it is ignored
     build();
   }
 
-  setTimeout(show, 30000);
+  EVENTS.forEach(function (ev) { window.addEventListener(ev, arm, { capture: true, passive: true }); });
+  arm();
 })();
