@@ -56,7 +56,7 @@ for (const [path, html] of Object.entries(pages)) {
   const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
   for (const re of [/\blaw firm\b/i, /\bEsq\.?\b/, /\battorney at law\b/i, /\b(best|top|leading|#1|number one)\s+(divorce\s+)?mediator\b/i, /(?<!14-day )\bguarantee(s|d)?\b(?! a particular| any| a similar| a result| a specific| that the case will settle)/i]) {
     const hit = text.match(re);
-    if (hit && !/no result is guaranteed/i.test(hit.input.slice(Math.max(0, hit.index - 30), hit.index + 40))) {
+    if (hit && !/no result is guaranteed|is not guaranteed/i.test(hit.input.slice(Math.max(0, hit.index - 30), hit.index + 40))) {
       // "best divorce mediator" is allowed only inside quotation marks in the how-to-choose FAQ
       const around = text.slice(Math.max(0, hit.index - 40), hit.index + 60);
       if (!/searching for the “best/i.test(around)) fail(`${path}: disallowed phrase "${hit[0]}" near "${around.trim()}"`);

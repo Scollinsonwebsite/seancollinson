@@ -14,6 +14,28 @@ import { ebook } from '../config.mjs';
 
 export const posts = [
   {
+    slug: 'ab-1875-skip-six-month-divorce-waiting-period',
+    title: "AB 1875: Can You Skip California's Six-Month Divorce Waiting Period?",
+    metaTitle: 'AB 1875: Skip the Six-Month Divorce Wait? | Sean Collinson',
+    description: 'AB 1875 lets a California judge shorten or waive the six-month divorce waiting period for good cause starting January 1, 2027. A Los Angeles mediator explains how.',
+    date: '2026-12-02',
+    image: null,
+    // Author line as specified for this post (no em dash).
+    byline: 'By Sean Collinson, The Mediator, The Mediation Office of Sean Collinson',
+    // No e-book line: this post adds no links beyond the two internal links in its body.
+    ebookLink: false,
+    faqs: [
+      { q: "Is the six-month divorce waiting period gone in California?", a: "No. The six-month period is still the general rule. Starting January 1, 2027, AB 1875 gives a judge discretion to shorten or waive it in a qualifying case, for good cause. Nothing about it is automatic." },
+      { q: "What has to be settled before we can ask to end the marriage early?", a: "Every material issue in the case: property division, debt, child support, spousal support, child custody, and the parenting plan. If any material issue is still open, the court cannot shorten the wait in a regular divorce." },
+      { q: "How does the court approve a shorter waiting period?", a: "Two ways. The court holds a noticed hearing and finds good cause, or both parties stipulate that good cause exists and the judge independently finds that it does. An agreement between spouses, by itself, is not enough. The judge must find good cause and approve the request." },
+      { q: "What counts as good cause under AB 1875?", a: "The law names three examples. The petitioning spouse was a victim of domestic violence during the marriage and asks for the shorter period for health, safety, and well-being. The parties have signed and filed a marital settlement agreement resolving all material issues. Or one spouse wants to remarry and shortening the wait will not affect material issues the court has set aside under Family Code Section 2337. The list is not exclusive, but a judge still has to be persuaded." },
+      { q: "Does AB 1875 change how custody, support, or property is decided?", a: "No. AB 1875 changes timing only. It does not change the rules for dividing property and debt, setting child or spousal support, or deciding custody and parenting time." },
+      { q: "What about summary dissolution?", a: "AB 1875 also amends Family Code Section 2403. In a summary dissolution, the court may shorten or waive the six-month period for good cause shown, without the same express requirements that apply to a regular divorce." },
+      { q: "My divorce is already filed. Can AB 1875 help me?", a: "Probably, if your case is still pending on January 1, 2027. Family Code Section 4 generally lets new family law rules apply to cases still pending when the rules take effect. AB 1875 does not reopen a judgment that has already been entered." },
+      { q: "How does mediation help us qualify?", a: "A signed marital settlement agreement is both the key requirement and a named ground of good cause. Mediation is where couples produce that agreement: every material issue worked out with a neutral, written up, signed, and filed, without a courtroom fight. Couples who mediate and settle on paper are the couples positioned to ask the court to end the marriage early." }
+    ],
+  },
+  {
     slug: 'high-conflict-custody-mediation-los-angeles',
     title: 'High-Conflict Custody in Los Angeles: What Actually Works When You Can\'t Agree on Anything',
     metaTitle: 'High-Conflict Custody in Los Angeles | Sean Collinson',
@@ -46,7 +68,13 @@ const relatedServices = [
 
 const fmt = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const sorted = () => [...posts].sort((a, b) => b.date.localeCompare(a.date));
-const body = (p) => markdown(readFileSync(join(ctx.srcDir, 'content', 'blog', `${p.slug}.md`), 'utf8'));
+// A body line "[VIDEO EMBED: ...]" is an editor instruction: it renders as an empty embed
+// container (filled in by a later update), never as visible text.
+const body = (p) =>
+  markdown(readFileSync(join(ctx.srcDir, 'content', 'blog', `${p.slug}.md`), 'utf8')).replace(
+    /<p>\[VIDEO EMBED:[^<]*\]<\/p>/g,
+    '<div class="post-video" data-video-embed><!-- Video embed placeholder: the YouTube video goes here once it is published. --></div>'
+  );
 
 const blogStyle = `<style>.post-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-3)}.post-card{background:var(--surface);border-radius:var(--radius);padding:1.5rem 1.6rem;box-shadow:var(--lift)}.post-card__title{font-size:var(--step-2);line-height:1.2;margin:0 0 .4rem}.post-card__date{margin:0 0 .6rem;font-size:.9rem;color:var(--t-muted)}.post-card__more{margin:.6rem 0 0;font-weight:600}.post-byline{margin:1rem 0 0;font-size:var(--step-0);color:var(--t-body)}.post-byline time{display:block;margin-top:.25rem}.post-related{margin-top:var(--space-4);padding:1.4rem 1.6rem;border-radius:var(--radius);background:var(--surface)}.post-related h2{font-size:var(--step-1);margin:0 0 .6rem}.post-related ul{margin:0;padding-left:1.1rem}.post-cta .btn-row{margin-top:1rem}</style>`;
 
@@ -141,7 +169,7 @@ const postPage = (p) => ({
   <div class="wrap">${crumbs.html}</div>
   <div class="wrap">
     <h1 id="page-title" class="page-hero__title" style="max-width:24ch">${esc(p.title)}</h1>
-    <p class="post-byline">${esc(AUTHOR_LINE)}<time datetime="${p.date}">${fmt(p.date)}</time></p>
+    <p class="post-byline">${esc(p.byline || AUTHOR_LINE)}<time datetime="${p.date}">${fmt(p.date)}</time></p>
   </div>
 </section>
 <article class="section" aria-labelledby="page-title">
